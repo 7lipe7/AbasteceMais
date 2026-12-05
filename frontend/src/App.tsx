@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CompararCombustiveis } from './comparator/fuelCalc';
 
+
 /** Converte o texto do input em número válido (> 0) ou null. */
 function parsePositivo(valor: string): number | null {
   if (valor.trim() === '') return null;

@@ -1,4 +1,8 @@
-/* Estilos do AbasteceMais — tema verde escuro, mobile-first */
+body{
+    background-color: #F4F1EA;
+}
+
+
 h1{
     color: red;
 }
