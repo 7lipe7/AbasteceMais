@@ -55,7 +55,7 @@ export default function App() {
             <h1>Abastece<span>Mais</span></h1>
           </div>
         </div>
-        <div className="estado"><span className="ponto-estado" aria-hidden="true" />Dados locais</div>
+     
       </header>
 
       <section className="introducao">
