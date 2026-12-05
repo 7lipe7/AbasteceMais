@@ -4,23 +4,23 @@
 
 export interface EntradaDeComparacao {
   gasolinaPrecoLitro: number; // preço da gasolina (R$/l)
-  ethanolPrecoLitro: number;  // preço do etanol (R$/l)
-  gasolinaKmPorLitro: number;    // consumo com gasolina (km/l)
-  ethanolKmPorLitro: number;     // consumo com etanol (km/l)
+  etanolPrecoLitro: number; // preço do etanol (R$/l)
+  gasolinaKmPorLitro: number; // consumo com gasolina (km/l)
+  etanolKmPorLitro: number; // consumo com etanol (km/l)
 }
 
-export interface FuelCost {
-  costPorKm: number;   // custo por km (R$/km)
-  costPor100Km: number; // custo a cada 100 km (R$/100km)
+export interface CustoCombustivel {
+  custoPorKm: number; // custo por km (R$/km)
+  custoPor100Km: number; // custo a cada 100 km (R$/100km)
 }
 
-export interface ComparisonResult {
-  gasolina: FuelCost;
-  ethanol: FuelCost;
-  MelhorCombustivel : 'gasoline' | 'ethanol';  // qual compensa mais
-  PercentualDeEconomia: number;            // quanto o mais caro é mais caro (%)
-  equilibriumEthanolPrice: number;   // preço de equilíbrio do etanol (R$/l)
-  regraPraticaEthanol: number;   // regra dos 70% (só referência)
+export interface ResultadoComparacao {
+  gasolina: CustoCombustivel;
+  etanol: CustoCombustivel;
+  melhorCombustivel: 'gasolina' | 'etanol';
+  percentualEconomia: number;
+  precoEquilibrioEtanol: number;
+  regraPraticaEtanol: number;
 }
 
 
@@ -28,13 +28,13 @@ export interface ComparisonResult {
 
 
 /** Custo por quilômetro = preço/litro ÷ consumo (km/l). */
-export function costPerKm(precoPorLitro: number, kmPorLitro: number): number {
+export function custoPorKm(precoPorLitro: number, kmPorLitro: number): number {
   return precoPorLitro / kmPorLitro;
 }
 
 /** Custo a cada 100 km rodados. */
-export function costPer100Km(precoPorLitro: number, kmPorLitro: number): number {
-  return costPerKm(precoPorLitro, kmPorLitro) * 100;
+export function custoPor100Km(precoPorLitro: number, kmPorLitro: number): number {
+  return custoPorKm(precoPorLitro, kmPorLitro) * 100;
 }
 
 /**
@@ -43,62 +43,62 @@ export function costPer100Km(precoPorLitro: number, kmPorLitro: number): number 
  *
  *   P_eq = (P_gasolina × K_etanol) / K_gasolina
  */
-export function equilibriumEthanolPreco(
+export function precoEquilibrioEtanol(
   gasolinaPreco: number,
-  ethanolConsumo: number,
+  etanolConsumo: number,
   gasolinaConsumo: number,
 ): number {
-  return (gasolinaPreco * ethanolConsumo) / gasolinaConsumo;
+  return (gasolinaPreco * etanolConsumo) / gasolinaConsumo;
 }
 
 /** Regra prática dos 70% (estimativa genérica — NÃO usa o consumo real). */
-export function ruleOfThumbEthanolPrice(gasolinePrice: number): number {
-  return gasolinePrice * 0.7;
+export function precoPraticoEtanol(precoGasolina: number): number {
+  return precoGasolina * 0.7;
 }
 
 /** Diferença percentual do mais caro sobre o mais barato (sempre >= 0). */
-function percentMoreExpensive(cheaper: number, pricier: number): number {
-  return ((pricier - cheaper) / cheaper) * 100;
+function percentualMaisCaro(maisBarato: number, maisCaro: number): number {
+  return ((maisCaro - maisBarato) / maisBarato) * 100;
 }
 
 /**
  * Compara etanol e gasolina e devolve todos os números + a decisão.
  * Regra central: MENOR custo por km = mais econômico.
  */
-export function CompararCombustiveis(input: EntradaDeComparacao): ComparisonResult {
+export function compararCombustiveis(input: EntradaDeComparacao): ResultadoComparacao {
   const {
     gasolinaPrecoLitro,
-    ethanolPrecoLitro,
+    etanolPrecoLitro,
     gasolinaKmPorLitro,
-    ethanolKmPorLitro,
+    etanolKmPorLitro,
   } = input;
 
-  const gasolina: FuelCost = {
-    costPorKm: costPerKm(gasolinaPrecoLitro, gasolinaKmPorLitro),
-    costPor100Km: costPer100Km(gasolinaPrecoLitro, gasolinaKmPorLitro),
+  const gasolina: CustoCombustivel = {
+    custoPorKm: custoPorKm(gasolinaPrecoLitro, gasolinaKmPorLitro),
+    custoPor100Km: custoPor100Km(gasolinaPrecoLitro, gasolinaKmPorLitro),
   };
 
-  const ethanol: FuelCost = {
-    costPorKm: costPerKm(ethanolPrecoLitro, ethanolKmPorLitro),
-    costPor100Km: costPer100Km(ethanolPrecoLitro, ethanolKmPorLitro),
+  const etanol: CustoCombustivel = {
+    custoPorKm: custoPorKm(etanolPrecoLitro, etanolKmPorLitro),
+    custoPor100Km: custoPor100Km(etanolPrecoLitro, etanolKmPorLitro),
   };
 
-  const ethanolIsBetter = ethanol.costPorKm < gasolina.costPorKm;
-  const MelhorCombustivel = ethanolIsBetter ? 'ethanol' : 'gasoline';
+  const etanolMelhor = etanol.custoPorKm < gasolina.custoPorKm;
+  const melhorCombustivel = etanolMelhor ? 'etanol' : 'gasolina';
 
-  const cheaper = ethanolIsBetter ? ethanol.costPorKm : gasolina.costPorKm;
-  const pricier = ethanolIsBetter ? gasolina.costPorKm : ethanol.costPorKm;
+  const maisBarato = etanolMelhor ? etanol.custoPorKm : gasolina.custoPorKm;
+  const maisCaro = etanolMelhor ? gasolina.custoPorKm : etanol.custoPorKm;
 
   return {
     gasolina,
-    ethanol,
-    MelhorCombustivel,
-    PercentualDeEconomia: percentMoreExpensive(cheaper, pricier),
-    equilibriumEthanolPrice: equilibriumEthanolPreco(
+    etanol,
+    melhorCombustivel,
+    percentualEconomia: percentualMaisCaro(maisBarato, maisCaro),
+    precoEquilibrioEtanol: precoEquilibrioEtanol(
       gasolinaPrecoLitro,
-      ethanolKmPorLitro,
+      etanolKmPorLitro,
       gasolinaKmPorLitro,
     ),
-    regraPraticaEthanol: ruleOfThumbEthanolPrice(gasolinaPrecoLitro),
+    regraPraticaEtanol: precoPraticoEtanol(gasolinaPrecoLitro),
   };
 }

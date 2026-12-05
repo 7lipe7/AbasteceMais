@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CompararCombustiveis } from './comparator/fuelCalc';
+import { compararCombustiveis } from './comparator/fuelCalc';
 
 
 /** Converte o texto do input em número válido (> 0) ou null. */
@@ -16,137 +16,153 @@ function brl(valor: number): string {
 
 export default function App() {
   const [gasolinaPrecoLitro, setGasolinaPrecoLitro] = useState('');
-  const [ethanolPrecoLitro, setEthanolPrecoLitro] = useState('');
+  const [etanolPrecoLitro, setEtanolPrecoLitro] = useState('');
   const [gasolinaKmPorLitro, setGasolinaKmPorLitro] = useState('');
-  const [ethanolKmPorLitro, setEthanolKmPorLitro] = useState('');
+  const [etanolKmPorLitro, setEtanolKmPorLitro] = useState('');
 
   const gasolinaPreco = parsePositivo(gasolinaPrecoLitro);
-  const ethanolPreco = parsePositivo(ethanolPrecoLitro);
+  const etanolPreco = parsePositivo(etanolPrecoLitro);
   const gasolinaConsumo = parsePositivo(gasolinaKmPorLitro);
-  const ethanolConsumo = parsePositivo(ethanolKmPorLitro);
+  const etanolConsumo = parsePositivo(etanolKmPorLitro);
 
   const resultado =
     gasolinaPreco !== null &&
-      ethanolPreco !== null &&
+      etanolPreco !== null &&
       gasolinaConsumo !== null &&
-      ethanolConsumo !== null
-      ? CompararCombustiveis({
+      etanolConsumo !== null
+      ? compararCombustiveis({
         gasolinaPrecoLitro: gasolinaPreco,
-        ethanolPrecoLitro: ethanolPreco,
+        etanolPrecoLitro: etanolPreco,
         gasolinaKmPorLitro: gasolinaConsumo,
-        ethanolKmPorLitro: ethanolConsumo,
+        etanolKmPorLitro: etanolConsumo,
       })
       : null;
 
   const melhorRotulo =
-    resultado?.MelhorCombustivel === 'ethanol' ? 'Etanol' : 'Gasolina';
+    resultado?.melhorCombustivel === 'etanol' ? 'Etanol' : 'Gasolina';
 
   return (
-    <main className="app">
-      <h1>AbasteceMais</h1>
-      <p className="subtitulo">
-        Compare etanol e gasolina e descubra qual compensa mais.
-      </p>
-
-      <form className="form" onSubmit={(e) => e.preventDefault()}>
-        <div className="campo">
-          <label htmlFor="gasolinaPreco">Preço da gasolina (R$/L)</label>
-          <input
-            id="gasolinaPreco"
-            type="number"
-            min="0"
-            step="0.01"
-            inputMode="decimal"
-            placeholder="5.00"
-            value={gasolinaPrecoLitro}
-            onChange={(e) => setGasolinaPrecoLitro(e.target.value)}
-          />
+    <main className="aplicativo">
+      <header className="barra-superior">
+        <div className="marca">
+          <div className="marca-simbolo" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M5 21h14M9 7h6M9 11h6M8 21v-6h8v6M17 7h1.5a2.5 2.5 0 0 1 2.5 2.5V14a2 2 0 0 1-2 2h-2" />
+            </svg>
+          </div>
+          <div className="marca-texto">
+            <p className="destaque">Calculadora de combustível</p>
+            <h1>Abastece<span>Mais</span></h1>
+          </div>
         </div>
+        <div className="estado"><span className="ponto-estado" aria-hidden="true" />Dados locais</div>
+      </header>
 
-        <div className="campo">
-          <label htmlFor="ethanolPreco">Preço do etanol (R$/L)</label>
-          <input
-            id="ethanolPreco"
-            type="number"
-            min="0"
-            step="0.01"
-            inputMode="decimal"
-            placeholder="3.50"
-            value={ethanolPrecoLitro}
-            onChange={(e) => setEthanolPrecoLitro(e.target.value)}
-          />
-        </div>
+      <section className="introducao">
+        <span className="etiqueta-introducao">Decisão rápida</span>
+        <h2>Qual combustível vale mais a pena?</h2>
+        <p>Informe os preços e o consumo do seu veículo. A comparação considera o custo real por quilômetro, não apenas o preço no posto.</p>
+      </section>
 
-        <div className="campo">
-          <label htmlFor="gasolinaKm">Consumo com gasolina (km/L)</label>
-          <input
-            id="gasolinaKm"
-            type="number"
-            min="0"
-            step="0.1"
-            inputMode="decimal"
-            placeholder="12"
-            value={gasolinaKmPorLitro}
-            onChange={(e) => setGasolinaKmPorLitro(e.target.value)}
-          />
-        </div>
-
-        <div className="campo">
-          <label htmlFor="ethanolKm">Consumo com etanol (km/L)</label>
-          <input
-            id="ethanolKm"
-            type="number"
-            min="0"
-            step="0.1"
-            inputMode="decimal"
-            placeholder="8.5"
-            value={ethanolKmPorLitro}
-            onChange={(e) => setEthanolKmPorLitro(e.target.value)}
-          />
-        </div>
-      </form>
-
-      {resultado ? (
-        <section className="resultado" aria-live="polite">
-          <p className="destaque">
-            Compensa mais abastecer com <strong>{melhorRotulo}</strong>
-          </p>
-          <p className="economia">
-            Economia de {resultado.PercentualDeEconomia.toFixed(1)}% por km
-          </p>
-
-          <div className="tabela">
-            <div className="linha">
-              <span>Custo por km (gasolina)</span>
-              <strong>{brl(resultado.gasolina.costPorKm)}</strong>
-            </div>
-            <div className="linha">
-              <span>Custo por km (etanol)</span>
-              <strong>{brl(resultado.ethanol.costPorKm)}</strong>
-            </div>
-            <div className="linha">
-              <span>Custo a cada 100 km (gasolina)</span>
-              <strong>{brl(resultado.gasolina.costPor100Km)}</strong>
-            </div>
-            <div className="linha">
-              <span>Custo a cada 100 km (etanol)</span>
-              <strong>{brl(resultado.ethanol.costPor100Km)}</strong>
-            </div>
+      <div className="grade-aplicativo">
+        <section className="painel painel-formulario">
+          <div className="titulo-painel">
+            <span>01</span>
+            <div><p>Dados do veículo</p><h3>Preencha os valores</h3></div>
           </div>
 
-          <p className="referencia">
-            Preço de equilíbrio do etanol: {brl(resultado.equilibriumEthanolPrice)}
-          </p>
-          <p className="referencia">
-            Regra prática dos 70% (referência): {brl(resultado.regraPraticaEthanol)}
-          </p>
+          <form className="grade-campos" onSubmit={(e) => e.preventDefault()}>
+            <div className="campo">
+              <label className="rotulo-campo" htmlFor="precoGasolina">
+                <span className="icone-combustivel gasolina" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M5 21h14M9 7h6M9 11h6" /></svg>
+                </span>
+                Preço da gasolina
+              </label>
+              <div className="caixa-input">
+                <input id="precoGasolina" type="number" min="0" step="0.01" inputMode="decimal" placeholder="5,00" value={gasolinaPrecoLitro} onChange={(e) => setGasolinaPrecoLitro(e.target.value)} />
+                <span>R$/L</span>
+              </div>
+            </div>
+
+            <div className="campo">
+              <label className="rotulo-campo" htmlFor="precoEtanol">
+                <span className="icone-combustivel etanol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11ZM9 17c1 1 5 1 6-1" /></svg>
+                </span>
+                Preço do etanol
+              </label>
+              <div className="caixa-input">
+                <input id="precoEtanol" type="number" min="0" step="0.01" inputMode="decimal" placeholder="3,50" value={etanolPrecoLitro} onChange={(e) => setEtanolPrecoLitro(e.target.value)} />
+                <span>R$/L</span>
+              </div>
+            </div>
+
+            <div className="campo">
+              <label className="rotulo-campo" htmlFor="consumoGasolina">Consumo com gasolina</label>
+              <div className="caixa-input">
+                <input id="consumoGasolina" type="number" min="0" step="0.1" inputMode="decimal" placeholder="12" value={gasolinaKmPorLitro} onChange={(e) => setGasolinaKmPorLitro(e.target.value)} />
+                <span>km/L</span>
+              </div>
+            </div>
+
+            <div className="campo">
+              <label className="rotulo-campo" htmlFor="consumoEtanol">Consumo com etanol</label>
+              <div className="caixa-input">
+                <input id="consumoEtanol" type="number" min="0" step="0.1" inputMode="decimal" placeholder="8,5" value={etanolKmPorLitro} onChange={(e) => setEtanolKmPorLitro(e.target.value)} />
+                <span>km/L</span>
+              </div>
+            </div>
+          </form>
+
+          <div className="dica"><span>i</span><p><strong>Dica:</strong> use consumos médios obtidos nas mesmas condições de uso.</p></div>
         </section>
-      ) : (
-        <p className="aviso">
-          Preencha os quatro campos com valores maiores que zero para ver a
-          comparação.
-        </p>
-      )}
+
+        <section className="cartao-resultado" aria-live="polite">
+          <div className="linha-superior-resultados">
+            <span>Resultado da comparação</span>
+            <span className="selo">{resultado ? 'calculado' : 'aguardando'}</span>
+          </div>
+          <div className="vencedor">
+            <div className="icone-vencedor" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" /></svg>
+            </div>
+            <p>Compensa mais abastecer com</p>
+            <h3>{resultado ? melhorRotulo : 'Aguardando'}</h3>
+            {resultado && (
+              <div className="economia"><strong>{resultado.percentualEconomia.toFixed(1)}%</strong><span>de economia por km</span></div>
+            )}
+          </div>
+
+          {resultado ? (
+            <>
+              <div className="metricas">
+                <div className="metrica"><span>Custo por km<br />Gasolina</span><strong>{brl(resultado.gasolina.custoPorKm)}</strong></div>
+                <div className="metrica"><span>Custo por km<br />Etanol</span><strong>{brl(resultado.etanol.custoPorKm)}</strong></div>
+                <div className="metrica"><span>Custo a 100 km<br />Gasolina</span><strong>{brl(resultado.gasolina.custoPor100Km)}</strong></div>
+                <div className="metrica"><span>Custo a 100 km<br />Etanol</span><strong>{brl(resultado.etanol.custoPor100Km)}</strong></div>
+              </div>
+              <div className="equilibrio">
+                <span>Preço de equilíbrio do etanol</span>
+                <strong>{brl(resultado.precoEquilibrioEtanol)}</strong>
+                <p>Etanol é vantajoso até este preço</p>
+              </div>
+            </>
+          ) : (
+            <div className="equilibrio">
+              <span>Complete os quatro campos</span>
+              <strong>—</strong>
+              <p>O cálculo aparece automaticamente</p>
+            </div>
+          )}
+        </section>
+      </div>
+
+      <footer>
+        <div className="selo-regra">70%</div>
+        <div><p>Regra prática do <span>etanol</span></p><strong>{resultado ? brl(resultado.regraPraticaEtanol) : '—'}</strong></div>
+        <p className="nota-rodape">Referência rápida; o consumo real do seu veículo é a base mais precisa.</p>
+      </footer>
     </main>
   );
 }
