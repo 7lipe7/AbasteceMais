@@ -55,7 +55,7 @@ export default function App() {
             <h1>Abastece<span>Mais</span></h1>
           </div>
         </div>
-     
+
       </header>
 
       <section className="introducao">
@@ -111,6 +111,17 @@ export default function App() {
               <div className="caixa-input">
                 <input id="consumoEtanol" type="number" min="0" step="0.1" inputMode="decimal" placeholder="8,5" value={etanolKmPorLitro} onChange={(e) => setEtanolKmPorLitro(e.target.value)} />
                 <span>km/L</span>
+              </div>
+
+
+            </div>
+            <div className="campo">
+              <label className="rotulo-campo" htmlFor="consumoEtanol"></label>
+              <div className="caixa-input">
+               <select name="tipo-De-viagem" id="seletor-tipo">
+                <option value="viagem">viagem em rodovia</option>
+                <option value="cidade">uso de cidade</option>
+               </select>
               </div>
             </div>
           </form>
