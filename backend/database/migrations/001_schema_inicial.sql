@@ -16,6 +16,8 @@ CREATE TABLE IF NOT EXISTS vehicle_models (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   marca VARCHAR(100) NOT NULL,
   modelo VARCHAR(100) NOT NULL,
+  versao VARCHAR(100),
+  motor VARCHAR(100),
   ano INTEGER NOT NULL,
   tipo_combustivel VARCHAR(50) NOT NULL, -- gasolina, etanol, flex, etc.
   criado_em TIMESTAMP WITH TIME ZONE DEFAULT NOW()
