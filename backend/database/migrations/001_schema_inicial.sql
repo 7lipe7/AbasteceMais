@@ -1,6 +1,9 @@
 -- Schema inicial do AbasteceMais
 -- Separa dados oficiais (INMETRO) dos dados pessoais do usuário
 
+-- Habilita extensão para gerar UUIDs automaticamente
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 -- Tabela de usuários
 CREATE TABLE IF NOT EXISTS users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
