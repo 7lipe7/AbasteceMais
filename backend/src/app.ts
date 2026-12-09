@@ -5,6 +5,8 @@ import helmet from 'helmet';
 import { env } from './config/env';
 import { HttpError, naoEncontrado } from './lib/httpError';
 import { healthRouter } from './routes/health';
+import { pool } from './shared/db';
+import { criarAuthRouter } from './modules/auth/routes';
 
 /** Cria e configura a aplicação Express (sem escutar porta). */
 export function createApp() {
@@ -15,8 +17,11 @@ export function createApp() {
   app.use(cors({ origin: env.corsOrigin }));
   app.use(express.json());
 
-  // Rotas da API
+  // Rotas públicas
   app.use('/health', healthRouter);
+
+  // Rotas de autenticação (cadastro, login, recuperar-senha, perfil)
+  app.use('/auth', criarAuthRouter(pool));
 
   // Qualquer requisição que chegue aqui não bateu em rota → 404
   app.use((_req, _res, next) => {
@@ -24,7 +29,6 @@ export function createApp() {
   });
 
   // Middleware central de erro — precisa SEMPRE ser o último.
-  // Repare nos 4 parâmetros: é isso que o Express usa pra reconhecê-lo.
   const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     if (err instanceof HttpError) {
       res.status(err.status).json({ error: err.message });
