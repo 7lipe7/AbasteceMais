@@ -18,6 +18,8 @@ export const env = {
   databaseUrl: process.env.DATABASE_URL ?? '',
   corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
   migrationsDir: process.env.MIGRATIONS_DIR ?? '',
+  jwtSecret: process.env.JWT_SECRET ?? 'sua_chave_secreta_padrao',
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
 };
 
 /** Garante que há uma string de conexão antes de tocar no banco. */
@@ -28,4 +30,14 @@ export function exigirDatabaseUrl(): string {
     );
   }
   return env.databaseUrl;
+}
+
+/** Garante que há um segredo JWT configurado. */
+export function exigirJwtSecret(): string {
+  if (!env.jwtSecret || env.jwtSecret === 'sua_chave_secreta_padrao') {
+    throw new Error(
+      'JWT_SECRET não definido ou usando valor padrão. Configure JWT_SECRET no arquivo .env.',
+    );
+  }
+  return env.jwtSecret;
 }
