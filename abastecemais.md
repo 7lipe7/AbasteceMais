@@ -1,6 +1,6 @@
-# FuelWise — Planejamento completo do projeto
+# AbasteceMais — Planejamento completo do projeto
 
-O FuelWise será um aplicativo PWA instalável para comparar etanol e gasolina, cadastrar veículos, registrar abastecimentos e acompanhar gastos e economia. A proposta é desenvolver um produto Full Stack real, que funcione no celular e no computador, e que também sirva como projeto de portfólio para vagas de estágio em desenvolvimento web.
+O AbasteceMais será um aplicativo PWA instalável para comparar etanol e gasolina, cadastrar veículos, registrar abastecimentos e acompanhar gastos e economia. A proposta é desenvolver um produto Full Stack real, que funcione no celular e no computador, e que também sirva como projeto de portfólio para vagas de estágio em desenvolvimento web.
 
 [VW incentivará uso do etanol com aplicativo, programa de pontos e recompensa](https://images.openai.com/static-rsc-4/qedfKUlvNSBsGgg4Prv6-mZ9DkFlvWXAs3UM58JJyz7WnU4Aqy14VFMGWmJYQYbv_tPLJZjJSYQvbvk2igfSJ798qgqR-FbPVptnBLJ_nZ9fdKEMvlOdgR8L42vCzU_9yYry566K72EUON8I094qELyDoxLYBFfmW9iE3wWmmKY?purpose=inline)
 
@@ -135,7 +135,7 @@ O React não precisa de uma API para fazer a conta matemática em si. A API ser�
 
 Sugiro manter o front-end e o back-end no mesmo repositório, mas em pastas separadas:
 
-fuelwise/ ├── frontend/ │   ├── public/ │   │   ├── icons/ │   │   └── manifest.webmanifest │   └── src/ │       ├── components/ │       ├── pages/ │       ├── features/ │       ├── services/ │       ├── hooks/ │       └── types/ ├── backend/ │   └── src/ │       ├── routes/ │       ├── controllers/ │       ├── services/ │       ├── middlewares/ │       ├── schemas/ │       ├── repositories/ │       └── app.ts ├── database/ │   ├── migrations/ │   └── seed.sql ├── docs/ └── README.md
+abastecemais/ ├── frontend/ │   ├── public/ │   │   ├── icons/ │   │   └── manifest.webmanifest │   └── src/ │       ├── components/ │       ├── pages/ │       ├── features/ │       ├── services/ │       ├── hooks/ │       └── types/ ├── backend/ │   └── src/ │       ├── routes/ │       ├── controllers/ │       ├── services/ │       ├── middlewares/ │       ├── schemas/ │       ├── repositories/ │       └── app.ts ├── database/ │   ├── migrations/ │   └── seed.sql ├── docs/ └── README.md
 
 Essa organização é uma base inicial, não uma obrigação. Você pode acrescentar testes e configurações de deploy conforme o projeto crescer.
 
@@ -192,7 +192,7 @@ O perfil pode usar o identificador do usuário fornecido pelo Supabase Auth, sem
 
 ## 5. Regras de negócio e cálculos
 
-Essa é a parte central do FuelWise. Vale criar funções TypeScript independentes da interface e testá-las antes de conectá-las ao banco.
+Essa é a parte central do AbasteceMais. Vale criar funções TypeScript independentes da interface e testá-las antes de conectá-las ao banco.
 
 ### Comparação dos combustíveis
 
@@ -345,7 +345,7 @@ Deploy e portfólio
 - Documentar instalação, arquitetura e endpoints.
 - Adicionar screenshots e demonstração no README.
 
-Entrega: FuelWise publicado e apresentável para recrutadores.
+Entrega: AbasteceMais publicado e apresentável para recrutadores.
 
 ## 8. Requisitos não funcionais
 
@@ -373,7 +373,7 @@ MDN
 
 ## 9. Testes que o projeto precisa passar
 
-Antes de considerar o FuelWise pronto, verifique estes cenários:
+Antes de considerar o AbasteceMais pronto, verifique estes cenários:
 
 ### Checklist de validação
 
@@ -418,7 +418,7 @@ Esses recursos podem ser interessantes, mas não são necessários para validar 
 
 Minha sugestão é começar com um MVP enxuto e evoluir para o sistema completo sem jogar código fora.
 
-## FuelWise v1.0
+## AbasteceMais v1.0
 
 React
 
