@@ -9,6 +9,7 @@ import { pool } from './shared/db';
 import { criarAuthRouter } from './modules/auth/routes';
 import { criarVehiclesRouter } from './modules/vehicles/routes';
 import { criarFuelRouter } from './modules/fuel/routes';
+import { criarTripsRouter } from './modules/trips/routes';
 
 export function createApp() {
   const app = express();
@@ -19,6 +20,7 @@ export function createApp() {
 
   app.use('/vehicles', criarVehiclesRouter(pool));
   app.use('/fuel', criarFuelRouter(pool));
+  app.use('/trips', criarTripsRouter(pool));
 
   app.use('/health', healthRouter);
   app.use('/auth', criarAuthRouter(pool));
