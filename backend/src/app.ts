@@ -7,6 +7,8 @@ import { HttpError, naoEncontrado } from './lib/httpError';
 import { healthRouter } from './routes/health';
 import { pool } from './shared/db';
 import { criarAuthRouter } from './modules/auth/routes';
+import { criarVehiclesRouter } from './modules/vehicles/routes';
+
 
 /** Cria e configura a aplicação Express (sem escutar porta). */
 export function createApp() {
@@ -16,6 +18,8 @@ export function createApp() {
   app.use(helmet());
   app.use(cors({ origin: env.corsOrigin }));
   app.use(express.json());
+  app.use('/vehicles', criarVehiclesRouter(pool));
+
 
   // Rotas públicas
   app.use('/health', healthRouter);
